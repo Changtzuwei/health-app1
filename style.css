@@ -1,0 +1,1780 @@
+@font-face {
+  font-family: "MyHealthFont";
+  src: url("./CEFFontsCJKMono-Regular.ttf") format("truetype");
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Microsoft JhengHei", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #d7dee3, #eef2f4);
+}
+
+header {
+  text-align: center;
+  padding: 28px 20px;
+  color: white;
+  background: linear-gradient(135deg, #2e2e2e, #4a4a4a);
+}
+
+header h1 {
+  font-size: 30px;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+header p {
+  margin-top: 10px;
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.page {
+  display: none;
+  padding: 30px 20px;
+}
+
+.page:not(.hidden) {
+  display: block;
+}
+
+.card-container{
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: stretch;
+
+  gap: 18px;
+
+  width: 94%;
+
+  max-width: 1450px;
+
+  margin: 24px auto;
+
+}
+
+.card {
+  background: white;
+
+  width: 210px;
+  min-height: 290px;
+
+  padding: 26px 20px;
+
+  border-radius: 22px;
+
+  text-align: center;
+
+  transition: 0.3s;
+
+  box-shadow: 0 12px 30px rgba(111, 78, 55, 0.15);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card h2 {
+  font-size: 20px;
+  margin: 10px 0 6px;
+}
+
+.card p {
+  margin: 4px 0;
+  color: #333;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #6c8cff, #8f7bff);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.main-btn {
+  width: 75%;
+  margin-top: 18px;
+}
+
+.status-btn {
+  width: 75%;
+  background: #b0b0b0;
+  cursor: default;
+  box-shadow: none;
+}
+
+.status-btn.done {
+  background: linear-gradient(135deg, #4caf50, #81c784);
+}
+
+.mini-bmi-box {
+  width: 78%;
+  margin-top: 5px;
+}
+
+.mini-bmi-box input {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  text-align: center;
+}
+
+.bmi-btn {
+  width: 100%;
+  margin-top: 10px;
+  background: linear-gradient(135deg, #c2a57a, #a88c62);
+}
+
+.score-circle {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: conic-gradient(#6c8cff 0% 0%, #e5e5e5 0% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px auto;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(108,140,255,0.25);
+}
+
+.score-inner {
+  width: 92px;
+  height: 92px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-inner h3 {
+  margin: 0;
+  font-size: 30px;
+  color: #4f5fe8;
+}
+
+.score-inner span {
+  font-size: 12px;
+  color: #555;
+}
+
+.glow-btn {
+  width: 78%;
+  background: linear-gradient(135deg, #1f2b7b, #8f7bff);
+  box-shadow: 0 0 10px #6c8cff, 0 0 20px rgba(108,140,255,0.7);
+}
+
+.glow-btn:hover {
+  box-shadow: 0 0 18px #6c8cff, 0 0 35px rgba(108,140,255,0.9);
+}
+
+.card-data,
+.card-progress,
+.card-tip,
+.card-alert {
+  font-size: 14px;
+  color: #777;
+}
+
+.flip-btn {
+  width: 130px;
+  height: 58px;
+  margin: 22px auto 10px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.flip-btn:hover .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.flip-front {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+.flip-back {
+  background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+  transform: rotateY(180deg);
+}
+
+.sos-card {
+  cursor: default;
+}
+
+.sos-actions {
+  width: 85%;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
+
+.sos-actions button {
+  width: 100%;
+}
+
+.sos-actions button:first-child {
+  background: linear-gradient(135deg, #ff5f6d, #ff9966);
+}
+
+.sos-actions button:nth-child(2),
+.sos-actions button:nth-child(3) {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+.input-box {
+  margin: 15px 0;
+}
+
+.input-box label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1.5px solid #ccc;
+  outline: none;
+  background: white;
+  height: 50px;
+}
+
+.form-card {
+  background: white;
+  width: 90%;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.form-card::before {
+  content: "📝 身體紀錄";
+  display: block;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.mood-area {
+  margin-top: 25px;
+}
+
+.mood-buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+  margin-bottom: 25px;
+}
+
+.mood-btn {
+  width: 100%;
+  padding: 12px 6px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6b4f3b, #9e9e9e);
+}
+
+.mood-btn.active {
+  background: linear-gradient(135deg, #4b3621, #616161);
+  transform: scale(1.05);
+}
+
+.save-btn {
+  background: linear-gradient(135deg, #c2a57a, #a88c62);
+}
+
+.back-btn {
+  background: #aaa;
+}
+
+.back-btn:hover {
+  background: #888;
+}
+
+#score {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 20px 0;
+  color: #333;
+}
+
+#advice {
+  margin-top: 10px;
+  color: #444;
+  line-height: 1.8;
+}
+
+.quiz-card {
+  background: white;
+  width: 90%;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 45px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  text-align: left;
+  position: relative;
+}
+
+.quiz-card h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+#quiz-result {
+  font-weight: bold;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+#quiz-question {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+#quiz-options {
+  background: #e8f6ff;
+  padding: 25px;
+  border-radius: 18px;
+  border-left: 6px solid #86c5e8;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #9fd8ff, #c7b7ff);
+  color: #333;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.next-btn {
+  position: absolute;
+  right: -25px;
+  bottom: -25px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #d0d0d0;
+  color: #333;
+  font-size: 28px;
+}
+
+.home-circle {
+  position: fixed;
+  left: 35px;
+  bottom: 35px;
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #9fd8ff, #aaa3ff);
+  color: #333;
+  font-weight: bold;
+}
+
+@media (max-width: 900px) {
+  .card {
+    width: 90%;
+  }
+
+  .mood-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+.chart-btn{
+  width: 82%;
+  padding: 18px 20px;
+  border: none;
+  border-radius: 18px;
+
+  background: #9b7b62;
+  color: white;
+
+  font-size: 16px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  margin-top: 14px;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+
+  transition: 0.3s;
+}
+
+.chart-card {
+  background: white;
+  width: 90%;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.chart-box {
+  margin: 25px auto;
+  padding: 20px;
+  border-radius: 18px;
+  background: #f7f8fa;
+}
+
+.chart-box h3 {
+  margin-bottom: 15px;
+}
+
+.chart-box canvas {
+  width: 100%;
+  max-width: 850px;
+  height: 260px;
+  background: white;
+  border-radius: 14px;
+}
+
+
+.chart-box {
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 18px;
+
+  background: #ffffff;                 /* 白底 */
+  border: 2px solid #dcdcdc;           /* ⭐ 外框加深 */
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);  /* 微陰影 */
+}
+
+.chart-box h3 {
+  margin-bottom: 15px;
+  color: #444;
+  font-weight: 600;
+}
+.chart-box {
+  background: linear-gradient(145deg, #ffffff, #f3f3f3);
+  border: 2px solid #cfcfcf;
+}
+
+.chart-box {
+  background: #ffffff;
+  border: 2px solid #cfcfcf;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+@font-face {
+  font-family: "MyHealthFont";
+  src: url("./CEFFontsCJKMono-Regular.ttf") format("truetype");
+}
+
+/* ===== 咖啡奶茶色系覆蓋版 ===== */
+
+:root {
+  --coffee-dark: #6f4e37;
+  --coffee: #8b6f5a;
+  --milk-tea: #c9ad8b;
+  --cream: #f4eadc;
+  --paper: #fffaf3;
+  --line: #d8c3aa;
+  --text: #4b382a;
+}
+
+/* 整體背景 */
+body{
+  margin: 0;
+  min-height: 100vh;
+
+  font-family: "MyHealthFont", sans-serif;
+
+  background: linear-gradient(
+    135deg,
+    #efe2d0,
+    #f8f1e8
+  );
+
+  color: #6b4f3b;
+}
+
+/* 上方標題 */
+header {
+  text-align: center;
+  padding: 42px 20px 55px;
+  color: white;
+  background: #6f4e37;
+}
+
+/* 卡片 */
+.card,
+.form-card,
+.quiz-card,
+.chart-card {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  box-shadow: 0 8px 20px rgba(111, 78, 55, 0.15);
+}
+
+/* 主要文字 */
+.card h2,
+.form-card h2,
+.quiz-card h2,
+.chart-card h2 {
+  color: var(--text);
+}
+
+.card p,
+.card-data,
+.card-progress,
+.card-tip,
+.card-alert {
+  color: #7a6654;
+}
+
+/* 一般按鈕 */
+button,
+.main-btn,
+.glow-btn,
+.chart-btn,
+.save-btn {
+  background: #8b6f5a;
+  color: #fffaf3;
+  box-shadow: 0 6px 14px rgba(111, 78, 55, 0.2);
+}
+
+button:hover {
+  background: #6f4e37;
+}
+
+/* 今日尚未紀錄 */
+.status-btn {
+  background: #d8c3aa;
+  color: var(--text);
+}
+
+.status-btn.done {
+  background: #8fa27a;
+  color: white;
+}
+
+/* BMI按鈕 */
+.bmi-btn {
+  background: #c9ad8b;
+  color: var(--text);
+}
+
+.bmi-btn:hover {
+  background: #b89570;
+}
+
+/* AI圓形圖 */
+.score-circle {
+  background: conic-gradient(#8b6f5a 0% 0%, #e1d2bf 0% 100%);
+  box-shadow: 0 8px 18px rgba(111, 78, 55, 0.18);
+}
+
+.score-inner h3 {
+  color: #6f4e37;
+}
+
+/* SOS */
+.sos-actions .danger-btn,
+.sos-actions button:first-child {
+  background: #a65f4b;
+  color: white;
+}
+
+.sos-actions .safe-btn,
+.sos-actions button:nth-child(2),
+.sos-actions button:nth-child(3) {
+  background: #7c9a9a;
+  color: white;
+}
+
+/* 輸入框 */
+input,
+.mini-bmi-box input,
+.input-box input {
+  background: #fffaf3;
+  border: 1.5px solid #d8c3aa;
+  color: var(--text);
+}
+
+/* 心情按鈕 */
+.mood-btn {
+  background: #c9ad8b;
+  color: var(--text);
+}
+
+.mood-btn.active {
+  background: #6f4e37;
+  color: white;
+}
+
+/* 圖表卡片 */
+.chart-box {
+  background: #fffaf3;
+  border: 2px solid #d8c3aa;
+  box-shadow: 0 6px 15px rgba(111, 78, 55, 0.12);
+}
+
+/* 問答選項 */
+.quiz-option {
+  background: #eadbc8;
+  color: var(--text);
+}
+
+#quiz-options {
+  background: #f8f1e8;
+  border-left: 6px solid #8b6f5a;
+}
+
+/* 回首頁 */
+.back-btn,
+.home-circle,
+.next-btn {
+  background: #d8c3aa;
+  color: var(--text);
+}
+
+
+.quiz-levels {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 16px;
+
+  margin-top: 22px;
+
+  width: 100%;
+}
+
+.level-btn {
+  padding: 10px 16px;
+  border-radius: 20px;
+  border: none;
+  background: #8b6f5a;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.level-btn:hover {
+  background: #6f4e37;
+}
+
+/* ===== 整體縮小版（關鍵） ===== */
+.container {
+  transform: scale(0.88);
+  transform-origin: top center;
+}
+
+.report-card{
+  width: 90%;
+  max-width: 850px;
+  margin: 40px auto;
+  background: #fffaf5;
+  border-radius: 28px;
+  padding: 35px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.report-subtitle{
+  color: #8a6d57;
+  margin-bottom: 28px;
+}
+
+.report-section{
+  margin-bottom: 28px;
+  padding: 20px;
+  border-radius: 18px;
+  background: #f7efe6;
+}
+
+.report-section h3{
+  color: #7a563d;
+  margin-bottom: 15px;
+}
+
+.report-section p{
+  margin: 10px 0;
+  font-size: 17px;
+  color: #5c4635;
+}
+
+.report-section ul{
+  padding-left: 20px;
+}
+
+.report-section li{
+  margin-bottom: 10px;
+  color: #5c4635;
+}
+
+/* ===== 首頁卡片縮小高度 ===== */
+.card {
+  width: 200px;
+  min-height: 250px;
+  padding: 16px 14px;
+  gap: 5px;
+}
+
+.card h2 {
+  font-size: 24px;
+  margin: 6px 0 4px;
+}
+
+.card p {
+  font-size: 14px;
+}
+
+button {
+  padding: 10px 16px;
+  font-size: 14px;
+}
+
+.score-circle {
+  width: 110px;
+  height: 110px;
+}
+
+.score-inner {
+  width: 78px;
+  height: 78px;
+}
+
+.score-inner h3 {
+  font-size: 24px;
+}
+
+.mini-bmi-box input {
+  height: 38px;
+  padding: 7px;
+}
+
+.chart-btn {
+  padding: 12px 14px;
+  width: 82%;
+}
+
+.card-container {
+  margin-top: 8px;
+  gap: 12px;
+}
+
+#home-page{
+
+  transform: scale(0.88);
+
+  transform-origin: top center;
+
+}
+
+header {
+  padding: 18px 20px;
+}
+
+.card-container {
+  max-width: 1120px;
+}
+
+.card {
+  width: 235px;
+}
+
+
+
+.mood-popup{
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(
+    135deg,
+    rgba(201, 173, 139, 0.28),
+    rgba(220, 220, 220, 0.22)
+  );
+
+  backdrop-filter: blur(3px);
+
+  z-index: 999;
+}
+
+.hidden{
+  display: none;
+}
+
+.popup-content{
+  width: 520px;
+  max-width: 90%;
+
+  padding: 45px 40px;
+
+  border-radius: 30px;
+
+  background: #f8f3ed;
+
+  border: 2px solid #dcc3a5;
+
+  text-align: center;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.popup-content p{
+  color: #6b4f3b;
+  line-height: 1.8;
+  font-size: 18px;
+}
+
+.popup-content h3{
+  color: #7a563d;
+}
+
+.popup-buttons{
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.popup-buttons button,
+.popup-content button{
+
+  background: #8b6f5a;
+  color: white;
+
+  border: none;
+
+  padding: 10px 20px;
+
+  border-radius: 14px;
+
+  cursor: pointer;
+}
+
+@keyframes popupShow{
+
+  from{
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* 危險警示專用 popup */
+
+.emergency-popup .popup-content{
+  background: linear-gradient(
+    135deg,
+    #fff5f5,
+    #ffe0e0
+  );
+
+  border: 3px solid #ff6b6b;
+
+  box-shadow:
+    0 0 25px rgba(255, 80, 80, 0.35);
+
+  animation: emergencyShake 0.5s ease;
+}
+
+/* 標題 */
+
+.emergency-popup h3{
+  color: #c62828;
+}
+
+/* 內容文字 */
+
+.emergency-popup p{
+  color: #7a2d2d;
+  font-weight: 600;
+}
+
+/* 撥打119按鈕 */
+
+.emergency-popup .danger-btn{
+  background: linear-gradient(
+    135deg,
+    #ff5f5f,
+    #d62828
+  );
+
+  color: white;
+}
+
+/* 取消按鈕 */
+
+.emergency-popup .cancel-btn{
+  background: #c7b7a6;
+  color: white;
+}
+
+/* 小動畫 */
+
+@keyframes emergencyShake{
+
+  0%{
+    transform: scale(0.95);
+  }
+
+  50%{
+    transform: scale(1.02);
+  }
+
+  100%{
+    transform: scale(1);
+  }
+
+}
+
+#popup-message{
+  font-size: 18px;
+  line-height: 2;
+  color: #7a5a44;
+
+  word-break: keep-all;
+  white-space: normal;
+
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.metric-buttons,
+.chart-buttons{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.metric-buttons button,
+.chart-buttons button{
+  background: #8b6f5a;
+  color: white;
+  border-radius: 16px;
+  padding: 10px 18px;
+}
+
+#health-pie{
+  display: block;
+  margin: 20px auto;
+  max-width: 320px;
+}
+
+#pie-result{
+  text-align: center;
+  color: #6b4d38;
+  font-size: 18px;
+  line-height: 2;
+}
+
+/* ===== 圓餅圖頁面 ===== */
+
+#chart-page .report-card{
+  width: 96%;
+  max-width: 1450px;
+  min-height: 720px;
+
+  margin: 25px auto;
+
+  padding: 35px 40px;
+}
+
+/* 指標按鈕 */
+
+.metric-buttons{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+
+  margin-top: 25px;
+}
+
+.metric-buttons button{
+
+  padding: 16px 10px;
+
+  border-radius: 18px;
+
+  background: #c9ad8b;
+
+  color: #5c4635;
+
+  font-weight: bold;
+
+  font-size: 15px;
+
+  transition: 0.25s;
+}
+
+.metric-buttons button:hover{
+  background: #8b6f5a;
+  color: white;
+}
+
+/* 今日分析 / 本月分析 */
+
+.chart-buttons{
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+
+  margin-top: 28px;
+}
+
+.chart-buttons button{
+
+  width: 180px;
+
+  padding: 14px;
+
+  border-radius: 16px;
+
+  background: #8b6f5a;
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: bold;
+}
+
+/* 圓餅圖區 */
+
+.chart-area{
+
+  margin-top: 35px;
+
+  padding: 35px;
+
+  border-radius: 24px;
+
+  background: #f8f1e8;
+
+  border: 2px solid #dcc3a5;
+
+  text-align: center;
+}
+
+#health-pie{
+
+  width: 320px;
+  height: 320px;
+
+  margin: 0 auto 25px;
+
+  display: block;
+}
+
+/* 分析結果 */
+
+#pie-result{
+
+  font-size: 18px;
+
+  line-height: 1.8;
+
+  color: #6b4f3b;
+
+  font-weight: 600;
+}
+
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+
+
+.chart-area{
+  width: 100%;
+  min-height: 430px;
+
+  padding: 30px;
+
+  border-radius: 26px;
+
+  background: #fffaf5;
+
+  border: 2px solid #d8c3aa;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.metric-buttons{
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  width: 100%;
+
+  gap: 18px;
+
+  margin-top: 28px;
+}
+
+.metric-buttons button{
+  width: 100%;
+  height: 68px;
+
+  font-size: 20px;
+
+  border-radius: 22px;
+}
+
+
+/* ===== 最終修正版：首頁與圓餅圖頁面 ===== */
+
+/* 允許上下滑動，避免頁面卡住 */
+body {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* 上方標題區 */
+header {
+  text-align: center;
+  padding: 28px 20px 34px;
+  color: #fffaf3;
+  background: #6f4e37;
+}
+
+header h1 {
+  font-size: 36px;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+header p {
+  margin-top: 10px;
+  font-size: 17px;
+  opacity: 0.9;
+}
+
+/* 首頁五張卡片：等寬、填滿版面 */
+#home-page {
+  padding: 28px 24px;
+}
+
+#home-page .card-container {
+  width: 100%;
+  max-width: 1450px;
+  margin: 28px auto 0;
+  padding: 0 20px;
+
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 22px;
+}
+
+#home-page .card {
+  width: 100%;
+  min-height: 420px;
+  padding: 28px 22px;
+  border-radius: 24px;
+}
+
+#home-page .card h2 {
+  font-size: 28px;
+}
+
+#home-page .card p {
+  font-size: 16px;
+}
+
+/* 手機版：自動變成一欄，避免擠在一起 */
+@media (max-width: 900px) {
+  #home-page .card-container {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+}
+
+/* 圓餅圖頁面：整體變寬、但高度不要過大 */
+#chart-page {
+  padding: 24px 28px;
+}
+
+#chart-page .report-card {
+  width: 96%;
+  max-width: 1500px;
+  min-height: auto;
+  margin: 22px auto;
+  padding: 34px 42px 28px;
+  border-radius: 30px;
+}
+
+#chart-page .report-card h2 {
+  font-size: 28px;
+  margin-bottom: 28px;
+}
+
+/* 健康數值按鈕：更寬、更平均 */
+#chart-page .metric-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  gap: 18px;
+  margin: 0 auto 28px;
+}
+
+#chart-page .metric-buttons button {
+  width: 100%;
+  height: 58px;
+  padding: 0;
+  border-radius: 18px;
+  background: #c9ad8b;
+  color: #5c4635;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#chart-page .metric-buttons button:hover {
+  background: #8b6f5a;
+  color: white;
+}
+
+/* 今日分析 / 本月分析按鈕 */
+#chart-page .chart-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin: 8px 0 28px;
+}
+
+#chart-page .chart-buttons button {
+  width: 190px;
+  height: 54px;
+  padding: 0;
+  border-radius: 16px;
+  background: #8b6f5a;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+/* 圓餅圖顯示區：寬一點、矮一點 */
+#chart-page .chart-area {
+  width: 100%;
+  min-height: 330px;
+  padding: 24px 30px;
+  border-radius: 26px;
+  background: #fffaf5;
+  border: 2px solid #d8c3aa;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 圓餅圖縮小 */
+#chart-page #health-pie {
+  width: 220px;
+  height: 220px;
+  max-width: 220px;
+  margin: 0 auto 16px;
+  display: block;
+}
+
+#chart-page #pie-result {
+  text-align: center;
+  color: #6b4d38;
+  font-size: 17px;
+  line-height: 1.8;
+  font-weight: 600;
+}
+
+#chart-page .back-btn {
+  margin-top: 12px;
+}
+
+.edu-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 25px 0;
+}
+
+.edu-buttons button {
+  background: #c9ad8b;
+  color: #4b382a;
+  border-radius: 18px;
+  padding: 16px 10px;
+  font-weight: bold;
+}
+
+.edu-buttons button:hover {
+  background: #8b6f5a;
+  color: white;
+}
+
+.edu-result {
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 20px;
+  background: #f7efe6;
+  border: 2px solid #d8c3aa;
+  color: #5c4635;
+  font-size: 18px;
+  line-height: 1.9;
+  text-align: left;
+}
+
+.home-edu-buttons{
+  display:grid;
+  grid-template-columns: repeat(2,1fr);
+  gap:10px;
+  margin-top:20px;
+}
+
+.home-edu-buttons button{
+  background:#ccb08a;
+  border:none;
+  border-radius:16px;
+  padding:12px 8px;
+  color:#4d3827;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.home-edu-buttons button:hover{
+  background:#8f6d57;
+  color:white;
+}
+
+.edu-enter-btn{
+  margin-top:18px;
+}
+
+/* ===== 首頁衛教按鈕：長條版、卡其色系、不重複 ===== */
+
+.home-edu-buttons{
+  width: 88%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.home-edu-buttons button{
+  width: 100%;
+  height: 48px;
+  border-radius: 18px;
+  color: #fffaf3;
+  font-weight: bold;
+  font-size: 16px;
+  box-shadow: 0 8px 18px rgba(111, 78, 55, 0.18);
+}
+
+/* 每個衛教按鈕不同卡其色 */
+.home-edu-buttons button:nth-child(1){ background:#b8926a; }
+.home-edu-buttons button:nth-child(2){ background:#c5a47a; }
+.home-edu-buttons button:nth-child(3){ background:#a98561; }
+.home-edu-buttons button:nth-child(4){ background:#d0b287; }
+.home-edu-buttons button:nth-child(5){ background:#96745a; }
+.home-edu-buttons button:nth-child(6){ background:#bfa17b; }
+.home-edu-buttons button:nth-child(7){ background:#8f6d57; }
+.home-edu-buttons button:nth-child(8){ background:#d8bd91; }
+.home-edu-buttons button:nth-child(9){ background:#7f654f; }
+
+.home-edu-buttons button:hover{
+  transform: translateY(-3px);
+  filter: brightness(0.92);
+}
+
+/* SOS 三個按鈕也不要重複 */
+.sos-actions .danger-btn{
+  background:#a65f4b !important;
+}
+
+.sos-actions .safe-btn:nth-child(2){
+  background:#7c9a9a !important;
+}
+
+.sos-actions .safe-btn:nth-child(3){
+  background:#6f8d85 !important;
+}
+
+.ambulance-img{
+  width: 88%;
+  margin-top: 28px;
+  border-radius: 20px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.disabled-btn{
+
+  width: 82%;
+
+  height: 62px;
+
+  border-radius: 20px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  background: linear-gradient(
+    135deg,
+    #b89a7c,
+    #9c7d63
+  );
+
+  color: white;
+
+  border: none;
+
+  font-weight: bold;
+
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+
+  opacity: 0.85;
+
+  pointer-events: none;
+
+  line-height: 1.3;
+}
+
+.disabled-btn span{
+
+  font-size: 11px;
+
+  margin-top: 4px;
+
+  opacity: 0.9;
+}
+
+.edu-modal{
+
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0,0,0,0.45);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  z-index: 999;
+}
+
+.edu-content{
+
+  width: 88%;
+
+  max-width: 900px;
+
+  max-height: 85vh;
+
+  overflow-y: auto;
+
+  background: #f9f6f1;
+
+  border-radius: 30px;
+
+  padding: 40px;
+
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+
+  position: relative;
+}
+
+.close-btn{
+
+  position: absolute;
+
+  top: 18px;
+
+  right: 20px;
+
+  border: none;
+
+  background: #b37a63;
+
+  color: white;
+
+  width: 42px;
+
+  height: 42px;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  font-size: 18px;
+}
+
+.edu-title{
+
+  font-size: 34px;
+
+  font-weight: bold;
+
+  color: #6f4e37;
+
+  margin-bottom: 22px;
+}
+
+.edu-section{
+
+  margin-bottom: 30px;
+}
+
+.edu-section h3{
+
+  color: #8b6f5a;
+
+  margin-bottom: 12px;
+}
+
+.edu-section p,
+.edu-section li{
+
+  line-height: 2;
+
+  color: #5c4b3f;
+}
+
+.edu-highlight{
+
+  background: #efe2d0;
+
+  padding: 18px;
+
+  border-radius: 18px;
+
+  margin-top: 18px;
+}
+
+.edu-modal{
+
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0,0,0,0.45);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  z-index: 999;
+}
+
+.edu-content{
+
+  width: 88%;
+
+  max-width: 900px;
+
+  max-height: 85vh;
+
+  overflow-y: auto;
+
+  background: #f9f6f1;
+
+  border-radius: 30px;
+
+  padding: 40px;
+
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+
+  position: relative;
+}
+
+.close-btn{
+
+  position: absolute;
+
+  top: 18px;
+
+  right: 20px;
+
+  border: none;
+
+  background: #b37a63;
+
+  color: white;
+
+  width: 42px;
+
+  height: 42px;
+
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  font-size: 18px;
+}
+
+.edu-title{
+
+  font-size: 34px;
+
+  font-weight: bold;
+
+  color: #6f4e37;
+
+  margin-bottom: 22px;
+}
+
+.edu-section{
+
+  margin-bottom: 30px;
+}
+
+.edu-section h3{
+
+  color: #8b6f5a;
+
+  margin-bottom: 12px;
+}
+
+.edu-section p,
+.edu-section li{
+
+  line-height: 2;
+
+  color: #5c4b3f;
+}
+
+.edu-highlight{
+
+  background: #efe2d0;
+
+  padding: 18px;
+
+  border-radius: 18px;
+
+  margin-top: 18px;
+}
+
+.hidden{
+  display:none;
+}
+
+
+#edu-page .back-btn {
+  margin-left: -10px;
+  margin-top: 35px;
+  display: block;
+  width: 125px;
+}
+
+#health-line {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  height: 360px;
+  margin: 20px auto;
+  background: #fffaf5;
+  border-radius: 18px;
+  border: 2px solid #d8c3aa;
+}
+
+#line-result {
+  text-align: center;
+  color: #6b4d38;
+  font-size: 18px;
+  line-height: 2;
+  font-weight: 600;
+}

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智慧居家衛教平台</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <h1>智慧居家健康照護系統</h1>
+    <p>健康紀錄 × AI分析 × 知識問答 × 緊急支援</p>
+  </header>
+
+  <section id="home-page" class="page">
+    <div class="card-container">
+
+      <div class="card">
+        <h2>📊 每日紀錄</h2>
+        <p>輸入你的健康數據</p>
+
+        <button class="main-btn" onclick="showPage('record-page')">輸入健康數據</button>
+
+        <button class="status-btn" id="record-status-btn" disabled>
+          📅 今日尚未紀錄
+        </button>
+
+        <div class="mini-bmi-box">
+          <input type="number" id="home-height" placeholder="身高 cm">
+          <input type="number" id="home-weight" placeholder="體重 kg">
+          <button class="bmi-btn" onclick="calculateHomeBMI()">📏 查看 BMI</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🤖 AI 分析</h2>
+        <p>查看健康分數與建議</p>
+
+        <div class="score-circle" onclick="analyze()">
+          <div class="score-inner">
+            <h3 id="circle-score">--</h3>
+            <span>健康分數</span>
+          </div>
+        </div>
+
+        <p class="card-data" id="home-score">📊 健康分數：-- 分</p>
+        <button onclick="analyze()">AI 重新分析</button>
+        <button class="chart-btn" onclick="showPage('report-page')">📈  查看AI健檢報告</button>
+        <button class="chart-btn" onclick="showPage('chart-page')">📈 查看健康折線圖</button>
+      </div>
+      
+      <div class="card">
+        <h2>🧠 知識問答</h2>
+        <p>測驗基本衛教觀念</p>
+
+<div class="quiz-levels">
+
+  <button class="level-btn disabled-btn">
+    🚧 簡單<br>
+    <span>內容修改中</span>
+  </button>
+
+  <button class="level-btn disabled-btn">
+    🚧 普通<br>
+    <span>內容修改中</span>
+  </button>
+
+  <button class="level-btn disabled-btn">
+    🚧 困難<br>
+    <span>內容修改中</span>
+  </button>
+
+</div>
+
+        <p class="card-progress" id="quiz-progress">🧠 今日挑戰：0 / 3 題</p>
+        <p class="card-tip">答題累積健康知識</p>
+      </div>
+
+
+<div class="card">
+  <h2>📚 衛教內容</h2>
+  <p>查看居家照護與健康知識</p>
+
+<div class="home-edu-buttons">
+
+<button onclick="showEdu('height')">
+  📏 身高體重
+</button>
+
+  <button onclick="showEdu('blood')">
+    🩺 血壓
+  </button>
+
+  <button onclick="showEdu('pulse')">
+    ❤️ 脈搏
+  </button>
+
+  <button onclick="showEdu('size')">
+    📐 三圍
+  </button>
+
+  <button onclick="showEdu('mood')">
+    😊 心情
+  </button>
+
+</div>
+
+</div>
+
+<div class="card sos-card">
+
+        <h2>🚨 SOS 緊急</h2>
+        <p>快速聯絡醫療資源</p>
+        <p class="card-alert">⚠ 緊急時請立即求助</p>
+
+        <div class="sos-actions">
+          <button class="danger-btn" onclick="call119()">📞 撥打 119</button>
+          <button class="safe-btn" onclick="findHospital()">🏥 附近醫院</button>
+          <button class="safe-btn" onclick="findER()">🚑 附近急診</button>
+          <img src="img/ambulance.png" class="ambulance-img">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="record-page" class="page hidden">
+    <div class="form-card">
+      <div class="input-box">
+        <label>身高（cm）</label>
+        <input type="number" id="height" placeholder="例如：160">
+      </div>
+
+      <div class="input-box">
+        <label>體重（kg）</label>
+        <input type="number" id="weight" placeholder="例如：50">
+      </div>
+
+      <div class="input-row">
+        <div class="input-box">
+          <label>收縮壓</label>
+          <input type="number" id="systolic" placeholder="例如：120">
+        </div>
+
+        <div class="input-box">
+          <label>舒張壓</label>
+          <input type="number" id="diastolic" placeholder="例如：80">
+        </div>
+      </div>
+      
+
+<div class="input-box">
+  <label>脈搏（bpm）</label>
+  <input type="number" id="pulse" placeholder="例如：72">
+</div>
+
+      <div class="input-row">
+        <div class="input-box">
+          <label>胸圍（cm）</label>
+          <input type="number" id="chest" placeholder="例如：84">
+        </div>
+
+        <div class="input-box">
+          <label>腰圍（cm）</label>
+          <input type="number" id="waist" placeholder="例如：66">
+        </div>
+
+        <div class="input-box">
+          <label>臀圍（cm）</label>
+          <input type="number" id="hip" placeholder="例如：90">
+        </div>
+      </div>
+
+      <div class="mood-area">
+        <label>今天的心情</label>
+
+        <div class="mood-buttons">
+          <button type="button" class="mood-btn active" onclick="selectMood(this)">😊 心情愉悅</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">😐 壓力很大</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">😣 心情煩躁</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">😴 感到疲累</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">😢 需要抱抱</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">💪 活力滿滿</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">😌 放鬆平靜</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">😡 有點生氣</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">😵 精神不佳</button>
+          <button type="button" class="mood-btn" onclick="selectMood(this)">🥳 開心興奮</button>
+        </div>
+      </div>
+
+      <button class="save-btn" onclick="saveData()">💾 儲存今日紀錄</button>
+      <button class="back-btn" onclick="showPage('home-page')">⬅ 回首頁</button>
+    </div>
+  </section>
+
+  <section id="ai-page" class="page hidden">
+    <div class="form-card">
+      <h2>🤖 AI 健康分析</h2>
+      <div id="score">尚未計算</div>
+      <div id="advice">請先完成每日紀錄，再開始分析。</div>
+
+      <button onclick="analyze()">📊 開始分析</button>
+      <button class="chart-btn" onclick="showCharts()">📋 查看健檢報告</button>
+      <button class="back-btn" onclick="showPage('home-page')">⬅ 回首頁</button>
+    </div>
+  </section>
+
+ <section id="report-page" class="page hidden">
+
+  <div class="report-card">
+
+    <h2>📋 AI 健檢報告</h2>
+
+    <p class="report-subtitle">
+      依據今日輸入資料產生初步健康摘要
+    </p>
+
+    <!-- 一、基本身體數據 -->
+    <div class="report-section">
+
+      <h3>一、基本身體數據</h3>
+
+      <p>
+        身高：
+        <span id="report-height">--</span> cm
+      </p>
+
+      <p>
+        體重：
+        <span id="report-weight">--</span> kg
+      </p>
+
+      <p>
+        BMI：
+        <span id="report-bmi">--</span>
+      </p>
+
+      <p>
+        腰圍：
+        <span id="report-waist">--</span> cm
+      </p>
+
+      <p>
+        臀圍：
+        <span id="report-hip">--</span> cm
+      </p>
+
+      <p>
+        胸圍：
+        <span id="report-chest">--</span> cm
+      </p>
+
+    </div>
+
+    <!-- 二、心血管指標 -->
+    <div class="report-section">
+
+      <h3>二、心血管指標</h3>
+
+      <p>
+        收縮壓：
+        <span id="report-sbp">--</span> mmHg
+      </p>
+
+      <p>
+        舒張壓：
+        <span id="report-dbp">--</span> mmHg
+      </p>
+
+      <p>
+        血壓：
+        <span id="report-bp">-- / --</span> mmHg(收縮壓/舒張壓)
+      </p>
+
+      <p>
+        脈搏：
+        <span id="report-pulse">--</span> bpm
+      </p>
+
+    </div>
+
+    <!-- 三、AI 判讀 -->
+    <div class="report-section">
+
+      <h3>三、AI 初步判讀</h3>
+
+      <p id="report-summary">
+        尚未產生報告
+      </p>
+
+    </div>
+
+    <!-- 四、衛教建議 -->
+    <div class="report-section">
+
+      <h3>四、衛教建議</h3>
+
+      <ul id="report-advice">
+
+        <li>請先完成每日紀錄。</li>
+
+      </ul>
+
+    </div>
+
+    <button
+      class="back-btn"
+      onclick="showPage('home-page')"
+    >
+      ⬅ 回首頁
+    </button>
+
+  </div>
+
+</section>
+
+  <section id="edu-page" class="page hidden">
+  <div class="report-card">
+    <h2>📚 衛教內容</h2>
+    <p class="report-subtitle">提供病人與家屬常見居家照護知識</p>
+
+<div class="edu-buttons">
+  <button onclick="showEdu('height')">📏 身高體重</button>
+  <button onclick="showEdu('blood')">🩺 血壓</button>
+  <button onclick="showEdu('pulse')">❤️ 脈搏</button>
+  <button onclick="showEdu('size')">📐 三圍</button>
+  <button onclick="showEdu('mood')">😊 心情</button>
+</div>
+
+<div id="edu-result" class="edu-result">
+  請選擇一個項目查看衛教內容。
+</div>
+
+    <button class="back-btn" onclick="showPage('home-page')">
+      ⬅ 回首頁
+    </button>
+  </div>
+</section>
+
+<section id="chart-page" class="page hidden">
+  <div class="report-card">
+    <h2>📈 健康數值折線圖</h2>
+
+    <div class="metric-buttons">
+      <button onclick="selectMetric('bmi')">BMI</button>
+      <button onclick="selectMetric('systolic')">收縮壓</button>
+      <button onclick="selectMetric('diastolic')">舒張壓</button>
+      <button onclick="selectMetric('pulse')">脈搏</button>
+      <button onclick="selectMetric('chest')">胸圍</button>
+      <button onclick="selectMetric('waist')">腰圍</button>
+      <button onclick="selectMetric('hip')">臀圍</button>
+    </div>
+
+    <div class="chart-buttons">
+      <button onclick="drawMetricLine('today')">今日分析</button>
+      <button onclick="drawMetricLine('month')">本月分析</button>
+    </div>
+
+    <div class="chart-area">
+      <canvas id="health-line" width="700" height="360"></canvas>
+
+      <div id="line-result">
+        請先選擇一個健康數值。
+      </div>
+    </div>
+
+    <button class="back-btn" onclick="showPage('home-page')">⬅ 回首頁</button>
+  </div>
+</section>
+
+  <section id="quiz-page" class="page hidden">
+    <div class="quiz-card">
+      <h2>🧠 知識挑戰</h2>
+
+      <div id="quiz-result"></div>
+      <div id="quiz-question"></div>
+      <div id="quiz-options"></div>
+
+      <button class="next-btn" onclick="nextQuestion()">➜</button>
+      <button class="home-circle" onclick="showPage('home-page')">
+        先回去<br>首頁一下!
+      </button>
+    </div>
+  </section>
+
+<div id="mood-popup" class="mood-popup hidden">
+
+  <div class="popup-content">
+
+    <p id="popup-question"></p>
+
+    <div class="popup-buttons">
+      <button onclick="showMoodMessage()">確定</button>
+      <button onclick="closeMoodPopup()">取消</button>
+    </div>
+
+  </div>
+
+</div>
+
+
+<div id="message-popup" class="mood-popup hidden">
+  <div class="popup-content">
+    <h3>💌 送你一句話</h3>
+    <p id="popup-message"></p>
+
+    <button onclick="closeMessagePopup()">
+      關閉
+    </button>
+  </div>
+</div>
+
+<!-- 緊急健康警示 -->
+
+<div id="emergency-popup" class="mood-popup emergency-popup hidden">
+
+  <div class="popup-content emergency-box">
+
+    <h3>🚨 危險健康數值</h3>
+
+    <p id="emergency-message">
+      系統偵測到你的健康數值偏離正常範圍。
+    </p>
+
+    <div class="popup-buttons">
+
+      <button onclick="call119()">
+        🚑 撥打 119
+      </button>
+
+      <button onclick="closeEmergencyPopup()">
+        取消
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div id="eduModal" class="edu-modal hidden">
+
+  <div class="edu-content">
+
+    <button class="close-btn"
+      onclick="closeEdu()">
+      ✕
+    </button>
+
+    <div id="eduText"></div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
